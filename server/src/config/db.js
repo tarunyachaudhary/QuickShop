@@ -1,17 +1,19 @@
 import mongoose from 'mongoose'
+import { env } from './env.js';
+import logger from '../utils/logger.js';
 
 const connectDB = async () => {
-    const MONGODB_URI = process.env.MONGODB_URI;
+    const MONGODB_URI = env.MONGODB_URI;
     try {
-        if (!MONGODB_URI) {
-            throw new Error('MONGODB_URI is not defined!')
-        }
         await mongoose.connect(MONGODB_URI);
-        console.log('Database connected successfully!');
+        logger.info('Database connected successfully!');
     }
     catch (err) {
-        console.err('Database configuration failed!', err);
-        process.exit(1);
+        logger.error('Database configuration failed!', {
+            message: err.message,
+            stack:err.stack
+        });
+        throw err;
     }
 }
 

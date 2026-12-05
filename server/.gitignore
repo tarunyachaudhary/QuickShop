@@ -2,3 +2,6 @@ node_modules/
 .env
 .env.*
 logs/
+
+# Application logs
+logs/

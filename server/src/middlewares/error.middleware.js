@@ -14,11 +14,11 @@ const errorHandler = (err, req, res, next) => {
     }
     if (err.name === 'CastError') {
         statusCode = 400,
-            message = "Invalid value provided!"
+        message = "Invalid value provided!"
     }
 
     if (statusCode >= 500) {
-        console.error(err);
+        logger.error(err);
         message = 'Internal server error!';
     }
     return res.status(statusCode).json({
