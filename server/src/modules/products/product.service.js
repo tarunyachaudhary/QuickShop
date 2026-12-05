@@ -2,7 +2,7 @@ import Product from "./product.model.js";
 
 // create product data
 export const createProductService = async (productData) => {
-    
+
     const product = await Product.create({
         name: productData.name,
         price: productData.price,
@@ -87,22 +87,22 @@ export const getProductsService = async (query) => {
 
 // Get product by id service
 export const getProductByIdService = async (id) => {
-    
+
     const product = await Product.findById(id);
 
     return product;
 };
 
 // update product by id service
-export const updateProductService = async (id,updateData) => {
+export const updateProductService = async (id, updateData) => {
 
     const updatedProduct = await Product.findByIdAndUpdate(
         id,
         updateData,
         {
-            new:true,
-            runValidators:true
+            returnDocument: 'after', runValidators: true
         }
+
     )
 
     return updatedProduct;
@@ -110,7 +110,7 @@ export const updateProductService = async (id,updateData) => {
 
 // delete product by id service
 export const deleteProductService = async (id) => {
-    
+
     const deletedProduct = await Product.findByIdAndDelete(id);
 
     return deletedProduct
