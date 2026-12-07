@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+// create product schema
 export const createProductSchema = z.object({
     name: z.string().trim().min(1),
     price: z.number().min(1),
@@ -8,6 +9,7 @@ export const createProductSchema = z.object({
     description: z.string().trim().optional()
 }).strict();
 
+// update product schema
 export const updateProductSchema = z.object({
     name: z.string().trim().min(1).optional(),
     price: z.number().min(1).optional(),
@@ -21,6 +23,7 @@ export const updateProductSchema = z.object({
     }
 );
 
+// get all or requried products schema 
 export const getProductsQuerySchema = z.object({
     category: z.string().trim().optional(),
     minPrice: z.coerce.number().min(0).optional(),
@@ -39,7 +42,7 @@ export const getProductsQuerySchema = z.object({
     }
         
 );
-
+// validate product Id schema
 export const productIdSchema = z.object({
     id: z.string().regex(
         /^[0-9a-fA-F]{24}$/,

@@ -1,13 +1,15 @@
 import express from 'express';
+import restrictTo from '../../middlewares/authorize.middleware.js';
+import authUser from '../../middlewares/auth.middleware.js';
 
-// custom validators
-// import { validateCreateProduct, validateUpdateProduct } from '../../validators/product.validator.js';
-
+// middlewares import
 import {
     validate,
     validateQuery,
     validateParams
 } from '../../middlewares/validate.middleware.js'
+
+// schemas imports
 import {
     createProductSchema,
     updateProductSchema,
@@ -15,7 +17,7 @@ import {
     productIdSchema
 } from './product.schema.js';
 
-// controllers
+// controllers imports
 import {
     createProduct,
     getProducts,
@@ -26,14 +28,42 @@ import {
 
 const router = express.Router();
 
-
-// routes
-router.post('/',validate(createProductSchema), createProduct);
-router.get('/',validateQuery(getProductsQuerySchema),getProducts);
-router.get('/:id',validateParams(productIdSchema), getProductById);
-router.patch('/:id',validateParams(productIdSchema),validate(updateProductSchema), updateProduct);
-router.delete('/:id',validateParams(productIdSchema),deleteProduct)
-
-
+// create product route
+router.post(
+    '/',
+    authUser,
+    restrictTo('admin'),
+    validate(createProductSchema),
+    createProduct
+);
+// get products route
+router.get(
+    '/',
+    validateQuery(getProductsQuerySchema),
+    getProducts
+);
+// get product by id route
+router.get(
+    '/:id',
+    validateParams(productIdSchema),
+    getProductById
+);
+// update product by id
+router.patch(
+    '/:id',
+    authUser,
+    restrictTo('admin'),
+    validateParams(productIdSchema),
+    validate(updateProductSchema),
+    updateProduct
+);
+// delete product by id
+router.delete(
+    '/:id',
+    authUser,
+    restrictTo('admin'),
+    validateParams(productIdSchema),
+    deleteProduct
+);
 
 export default router;

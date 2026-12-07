@@ -7,7 +7,7 @@ import limiter from './middlewares/rateLimit.middleware.js';
 import { env } from './config/env.js';
 import morgan from 'morgan';
 import logger from './utils/logger.js';
-
+import userRouter from './modules/users/user.routes.js'
 
 // server instance
 const app = express();
@@ -62,8 +62,12 @@ app.use(express.json());
 // rate limiter middleware
 app.use(limiter);
 
-// Routes
+/** Routes */
+// products Router
 app.use('/api/v1/products', productRouter);
+
+// user Router
+app.use('/api/v1/users', userRouter);
 
 // error handler middleware
 app.use(errorHandler);
