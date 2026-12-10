@@ -1,51 +1,50 @@
+
 import jwt from 'jsonwebtoken';
 import AppError from '../utils/AppError.js';
 
 const authUser = (req, res, next) => {
     try {
-        // extract authorization header
+        // Extract authorization header
         const header = req.headers.authorization;
 
         if (!header) {
             throw new AppError('Authentication token required', 401);
         }
-    
-        // validate bearer and scheme
+
+        // Validate bearer scheme and token structure
         const [scheme, token, ...extraParts] = header.trim().split(/\s+/);
 
         if (
             scheme !== 'Bearer' ||
             !token ||
-            extraParts.length >= 0
+            extraParts.length > 0
         ) {
-            throw new AppError('invalid authentication header!', 401);
+            throw new AppError('Invalid authentication header!', 401);
         }
 
-        // verify jwt
+        // Verify JWT
         const decoded = jwt.verify(
             token,
             process.env.JWT_SECRET
         );
 
-        // attach authentiated user info
+        // Attach authenticated user information
         req.user = {
             id: decoded.sub,
             role: decoded.role
-        }
+        };
 
-        // continue to next middleware 
         return next();
+
     } catch (err) {
-        // Preserve our custom authentication errors
         if (err instanceof AppError) {
             return next(err);
         }
 
-        // Invalid signature, expired token, malformed token, etc.
         return next(
-            new AppError('invalid or expired authentication token!',401)
+            new AppError('Invalid or expired authentication token!', 401)
         );
-    };
+    }
 };
 
 export default authUser;

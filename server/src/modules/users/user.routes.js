@@ -14,12 +14,14 @@ import {
     registerUser,
     loginUser
 } from "./user.controller.js";
+import authLimiter from '../../middlewares/authRateLimit.middleware.js';
 
 const router = express.Router();
 
 // Registration Route
 router.post(
     '/register',
+    authLimiter,
     validate(userRegisterSchema),
     registerUser
 );
@@ -27,6 +29,7 @@ router.post(
 // login Route
 router.post(
     '/login',
+    authLimiter,
     validate(userLoginSchema),
     loginUser
 );

@@ -1,39 +1,48 @@
+
 import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema({
     user: {
-        type: mongoose.Schema.type.ObjectId,
+        type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
         required: true
     },
-    products: [
-        {
-            product: {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: 'Product',
-                required: true
-            },
-            quantity: {
-                type: Number,
-                required: true,
-                min: 1
-            },
-            unitPrice: {
-                type: Number,
-                required: true,
-                min: 0
+
+    products: {
+        type: [
+            {
+                product: {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: 'Product',
+                    required: true
+                },
+                quantity: {
+                    type: Number,
+                    required: true,
+                    min: 1
+                },
+                unitPrice: {
+                    type: Number,
+                    required: true,
+                    min: 0
+                }
             }
+        ],
+        validate: {
+            validator: products => products.length > 0,
+            message: 'An order must contain at least one product!'
         }
-    ],
+    },
 
     totalAmount: {
-        type: number,
-        requied: true,
+        type: Number,
+        required: true,
         min: 0
     },
+
     status: {
         type: String,
-        enum: ['pending', 'ocnfirmed', 'shipped', 'delivered', 'cancelled'],
+        enum: ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'],
         default: 'pending'
     }
 }, { timestamps: true });

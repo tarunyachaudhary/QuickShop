@@ -3,11 +3,12 @@ import productRouter from './modules/products/product.routes.js'
 import errorHandler from './middlewares/error.middleware.js';
 import cors from 'cors';
 import helmet from 'helmet';
-import limiter from './middlewares/rateLimit.middleware.js';
+import limiter from './middlewares/authRateLimit.middleware.js';
 import { env } from './config/env.js';
 import morgan from 'morgan';
 import logger from './utils/logger.js';
-import userRouter from './modules/users/user.routes.js'
+import userRouter from './modules/users/user.routes.js';
+import orderRouter from './modules/orders/order.route.js';
 
 // server instance
 const app = express();
@@ -38,23 +39,14 @@ app.use(morgan((tokens, req, res) => {
 
 
 // cors
-const allowedOrigins = (env.CLIENT_URL ?? '')
-    .split(',')
-    .map(origin => origin.trim())
-    .filter(Boolean);
+const corsOptions = {
+    origin: process.env.CLIENT_URL,
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    // credentials: true
+};
 
-app.use(cors({
-    origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
-            callback(null, true);
-            
-        }
-        else {
-            callback(new Error('not allowed by cors!'))
-        }
-    },
-    credentials: true
-}));
+app.use(cors(corsOptions));
 
 // json parser middlewares
 app.use(express.json());
@@ -68,6 +60,9 @@ app.use('/api/v1/products', productRouter);
 
 // user Router
 app.use('/api/v1/users', userRouter);
+
+// Orders Routes
+app.use('/api/v1/orders', orderRouter);
 
 // error handler middleware
 app.use(errorHandler);

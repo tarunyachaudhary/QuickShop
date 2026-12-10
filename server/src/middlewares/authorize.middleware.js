@@ -1,4 +1,5 @@
-import User from "../modules/users/user.model";
+import User from "../modules/users/user.model.js";
+import AppError from "../utils/AppError.js";
 
 const restrictTo = (...roles) => {
     

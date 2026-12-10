@@ -25,12 +25,14 @@ import {
     updateProduct,
     deleteProduct
 } from "./product.controller.js";
+import authLimiter from '../../middlewares/authRateLimit.middleware.js';
 
 const router = express.Router();
 
 // create product route
 router.post(
     '/',
+    authLimiter,
     authUser,
     restrictTo('admin'),
     validate(createProductSchema),

@@ -16,7 +16,7 @@ const productSchema = new mongoose.Schema({
     },
     category: {
         type: String,
-        require: true,
+        required: true,
         trim:true
     },
     description: {
