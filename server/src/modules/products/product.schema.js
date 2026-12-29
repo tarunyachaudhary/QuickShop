@@ -19,7 +19,7 @@ export const updateProductSchema = z.object({
 }).strict().refine(
     (data) => Object.keys(data).length > 0,
     {
-        message:'At least one field is provided!'
+        message:'At least one field is required!'
     }
 );
 
@@ -38,7 +38,7 @@ export const getProductsQuerySchema = z.object({
         data.minPrice <= data.maxPrice,
     {
         message: 'Minimum price cannot exceed maximum price!',
-        path: ['maxPrice']
+        path: 'maxPrice'
     }
         
 );

@@ -1,12 +1,12 @@
 import express from 'express';
-import productRouter from './modules/products/product.routes.js'
 import errorHandler from './middlewares/error.middleware.js';
 import cors from 'cors';
 import helmet from 'helmet';
 import limiter from './middlewares/authRateLimit.middleware.js';
-import { env } from './config/env.js';
 import morgan from 'morgan';
 import logger from './utils/logger.js';
+
+import productRouter from './modules/products/product.routes.js'
 import userRouter from './modules/users/user.routes.js';
 import orderRouter from './modules/orders/order.route.js';
 
@@ -53,6 +53,12 @@ app.use(express.json());
 
 // rate limiter middleware
 app.use(limiter);
+
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        message: 'All good!'
+    });
+})
 
 /** Routes */
 // products Router

@@ -13,8 +13,8 @@ export const createProductService = async (productData) => {
 
     return product;
 };
-// Get products
 
+// Get products
 export const getProductsService = async (query) => {
 
     const {
@@ -68,7 +68,7 @@ export const getProductsService = async (query) => {
             .limit(limitNumber),
 
         Product.countDocuments(filter)
-    ]);
+    ]);p
 
     const totalPages = Math.ceil(totalProducts / limitNumber);
 

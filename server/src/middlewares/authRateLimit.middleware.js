@@ -6,6 +6,7 @@ const authLimiter = rateLimit({
     standardHeaders: 'draft-8',
     legacyHeaders:false,
     message: {
+        
         success: false,
         message: 'Too many authentication attempts. Please try again after 15 minutes!'
     }
